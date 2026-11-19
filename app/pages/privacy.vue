@@ -14,7 +14,7 @@
             </p>
           </div>
           <BlurImage
-            src="/illustrations/photo_succ/collection-03/IMG_20201114_122510.jpg"
+            src="/illustrations/photo_succ/collection-03/v1-05.jpg"
             alt="Политика конфиденциальности"
             class="page-hero-image photo-cover"
             sizes="(max-width: 1080px) calc(100vw - 1rem), 520px"

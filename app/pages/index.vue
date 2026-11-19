@@ -15,7 +15,7 @@
               <a
                 :href="phoneHref"
                 class="btn btn-primary"
-                @click="handleCallClick"
+
               >
                 Позвонить специалисту
               </a>
@@ -293,6 +293,7 @@
             <label for="phone">Телефон *</label>
             <input
               id="phone"
+              name="phone"
               :value="form.phone"
               @input="updatePhone"
               :pattern="phonePattern.source"
@@ -310,6 +311,7 @@
             <label for="name">Имя *</label>
             <input
               id="name"
+              name="name"
               v-model.trim="form.name"
               minlength="2"
               :pattern="namePattern.source"
@@ -345,7 +347,7 @@
                   </div>
                 </div>
                 <div class="contact-direct">
-                  <a :href="phoneHref" @click="handleCallClick">{{ siteData.phoneDisplay }}</a>
+                  <a :href="phoneHref">{{ siteData.phoneDisplay }}</a>
                   <a :href="`mailto:${siteData.email}`">{{ siteData.email }}</a>
                 </div>
               </div>
@@ -360,6 +362,7 @@
 </template>
 
 <script setup lang="ts">
+import { reachMetrikaGoal } from "@/utils/metrika";
 import { computed, ref } from "vue";
 import { projectCases, siteData } from "@/data";
 
@@ -504,11 +507,6 @@ const formStatus = ref({
 
 const formatStageNumber = (value: number) => value.toString().padStart(2, "0");
 
-const handleCallClick = () => {
-  if (typeof window !== "undefined" && (window as any).ym) {
-    (window as any).ym(106110599, "reachGoal", "call");
-  }
-};
 
 const submitForm = async () => {
   if (formStatus.value.loading) return;
@@ -542,9 +540,7 @@ const submitForm = async () => {
     formStatus.value.message =
       "Заявка отправлена. Свяжемся с вами и согласуем удобное время.";
 
-    if (typeof window !== "undefined" && (window as any).ym) {
-      (window as any).ym(106110599, "reachGoal", "invite");
-    }
+    reachMetrikaGoal("invite");
 
     form.value = {
       name: "",

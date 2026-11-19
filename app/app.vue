@@ -13,6 +13,10 @@ const siteDescription =
   "Профессиональный ремонт квартир, домов и коммерческих помещений в Барнауле: прозрачная смета, договор, поэтапная оплата и гарантия на работы.";
 const siteKeywords =
   "ремонт квартир Барнаул, отделка под ключ Барнаул, дизайн интерьера Барнаул, строительные работы Барнаул";
+const metrikaId = Number(useRuntimeConfig().public.metrikaId);
+const metrikaPromoId = Number(useRuntimeConfig().public.metrikaPromoId);
+const metrikaCounters = [...new Set([metrikaId, metrikaPromoId])]
+  .filter((id) => Number.isSafeInteger(id) && id > 0);
 const normalizedPhone = siteData.phone.replace(/[^+\d]/g, "");
 
 useHead({
@@ -33,7 +37,7 @@ useHead({
     { property: "og:url", content: siteData.siteUrl },
     {
       property: "og:image",
-      content: `${siteData.siteUrl}/illustrations/photo_succ_optimized/1400/collection-01/12345.jpg`,
+      content: `${siteData.siteUrl}/illustrations/photo_succ_optimized/1400/collection-01/v1-02.jpg`,
     },
     { property: "og:site_name", content: siteData.brandName },
     { property: "og:locale", content: "ru_RU" },
@@ -47,17 +51,17 @@ useHead({
     { rel: "manifest", href: "/site.webmanifest" },
   ],
   script: [
-    {
+    ...(metrikaCounters.length ? [{
       type: "text/javascript",
       innerHTML: `(function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
         for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
         k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106110599', 'ym');
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=${metrikaCounters[0]}', 'ym');
 
-      ym(106110599, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});`,
-    },
+      ${metrikaCounters.map((id) => `ym(${id}, 'init', ${JSON.stringify({ defer: true, webvisor: id === metrikaId, clickmap: true, accurateTrackBounce: true, trackLinks: true })});`).join("\n")}`,
+    }] : []),
     {
       type: "application/ld+json",
       innerHTML: JSON.stringify({
@@ -87,7 +91,7 @@ useHead({
           closes: "18:00",
         },
         areaServed: siteData.city,
-        image: `${siteData.siteUrl}/illustrations/photo_succ_optimized/1400/collection-01/12345.jpg`,
+        image: `${siteData.siteUrl}/illustrations/photo_succ_optimized/1400/collection-01/v1-02.jpg`,
       }),
     },
   ],

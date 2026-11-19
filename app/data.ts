@@ -31,8 +31,8 @@ export const siteData = {
   shortBrand: "PRK",
   siteUrl: "https://remdom22.ru",
   city: "Барнаул",
-  phone: "+79964558264",
-  phoneDisplay: "+7 (996) 455-82-64",
+  phone: "+79132204667",
+  phoneDisplay: "+7 (913) 220-46-67",
   whatsapp: "https://wa.me/79964558264",
   telegram: "https://t.me/remdom22",
   max: "https://max.ru/u/f9LHodD0cOKmpiKonIzySWPPO_JkGGnpa5uXe8jIRioKgA2CBUTg_XTbxC8",
@@ -231,7 +231,7 @@ export const projectCases: ProjectCase[] = [
     duration: "Уточняется",
     summary:
       "Пространство с высокими потолками, профессиональным светом и зонами для съемки. Ремонт под ключ с учетом всех требований фотографов",
-    image: "/illustrations/photo_succ/collection-01/12345.jpg",
+    image: "/illustrations/photo_succ/collection-01/v1-02.jpg",
     collectionId: "collection-01",
     highlights: [
       "Высокие потолки и зоны для съемки",
@@ -248,7 +248,7 @@ export const projectCases: ProjectCase[] = [
     duration: "Уточняется",
     summary:
       "Полный ремонт загородного дома под ключ: инженерия, отделка, дизайн. Просторно, функционально, качественно. Работали с учетом всех пожеланий хозяев",
-    image: "/illustrations/photo_succ/collection-02/IMG_20241122_170122.jpg",
+    image: "/illustrations/photo_succ/collection-02/v1-05.jpg",
     collectionId: "collection-02",
     highlights: [
       "Инженерия, отделка и дизайн",
@@ -265,7 +265,7 @@ export const projectCases: ProjectCase[] = [
     duration: "Уточняется",
     summary:
       "Ремонт коммерческого помещения под офис. Зонирование, электрика, отделка. Работали в нерабочее время, чтобы не мешать бизнесу. Фото до и после",
-    image: "/illustrations/photo_succ/collection-03/IMG_20201114_122510.jpg",
+    image: "/illustrations/photo_succ/collection-03/v1-05.jpg",
     collectionId: "collection-03",
     highlights: [
       "Зонирование помещения",
@@ -282,7 +282,7 @@ export const projectCases: ProjectCase[] = [
     duration: "Уточняется",
     summary:
       "Ремонт студии под ключ. Компактное пространство с зонированием: спальня, гостиная, кухня. Сделали от демонтажа до финишной отделки",
-    image: "/illustrations/photo_succ/collection-04/IMG-20240731-WA0011.jpg",
+    image: "/illustrations/photo_succ/collection-04/v1-02.jpg",
     collectionId: "collection-04",
     highlights: [
       "Компактное зонирование",
@@ -299,7 +299,7 @@ export const projectCases: ProjectCase[] = [
     duration: "Уточняется",
     summary:
       "Сделали ремонт в частном доме, чтобы семья жила с комфортом круглый год. Продумали теплые полы, свет, удобные комнаты. В итоге — уютное пространство, в которое хочется возвращаться",
-    image: "/illustrations/photo_succ/collection-05/IMG_20241219_104730.jpg",
+    image: "/illustrations/photo_succ/collection-05/v1-08.jpg",
     collectionId: "collection-05",
     highlights: [
       "Теплые полы",
@@ -316,7 +316,7 @@ export const projectCases: ProjectCase[] = [
     duration: "45 дней",
     summary:
       "Полный ремонт загородного дома под ключ. Площадь 120 м², срок 45 дней. Заменили инженерию: отопление, вода, канализация, электрика. Сделали отделку и дизайн интерьеров. Дом готов для круглогодичного проживания",
-    image: "/illustrations/photo_succ/collection-06/IMG_20240530_143542.jpg",
+    image: "/illustrations/photo_succ/collection-06/v1-06.jpg",
     collectionId: "collection-06",
     highlights: [
       "Площадь 120 м²",
@@ -372,6 +372,6 @@ export const privacyPolicySections = [
   },
   {
     title: "5. Контакты по вопросам данных",
-    text: "По запросам об обработке персональных данных: +7 (996) 455-82-64, либо через форму на сайте",
+    text: "По запросам об обработке персональных данных: +7 (913) 220-46-67, либо через форму на сайте",
   },
 ];

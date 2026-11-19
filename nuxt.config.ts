@@ -24,6 +24,8 @@ export default defineNuxtConfig({
     sendmailPath: "/usr/sbin/sendmail",
     secretRegistrationCode: process.env.SECRET_REGISTRATION_CODE,
     public: {
+      metrikaId: "114213763",
+      metrikaPromoId: "106110599",
       contactEmailDraft: false,
       apiBase: process.env.API_BASE_URL || "http://localhost:3000",
     },

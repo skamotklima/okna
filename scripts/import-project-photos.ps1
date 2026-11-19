@@ -7,8 +7,10 @@ $replacements = @{}
 $encoder = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
 function Write-Photo([Drawing.Image]$image, [string]$target, [int]$max, [long]$quality) {
   [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
-  $scale = [Math]::Min(1, $max / [Math]::Max($image.Width, $image.Height))
-  $bitmap = [Drawing.Bitmap]::new([Math]::Max(1,[int]($image.Width*$scale)), [Math]::Max(1,[int]($image.Height*$scale)))
+  $scale = [Math]::Min([double]1, [double]$max / [double][Math]::Max($image.Width, $image.Height))
+  $width = [int][Math]::Max(1, [int][Math]::Round($image.Width * $scale))
+  $height = [int][Math]::Max(1, [int][Math]::Round($image.Height * $scale))
+  $bitmap = [Drawing.Bitmap]::new($width, $height)
   $graphics = [Drawing.Graphics]::FromImage($bitmap)
   $graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
   $graphics.Clear([Drawing.Color]::White)
@@ -24,14 +26,14 @@ foreach ($folder in (Get-ChildItem -LiteralPath $ArchiveDirectory -Directory | S
   $index = 0
   foreach ($file in (Get-ChildItem -LiteralPath $folder.FullName -File | Where-Object Extension -in '.jpg','.jpeg','.png' | Sort-Object Name)) {
     $index++
-    $name = 'v1-{0:00}.jpg' -f $index
+    $name = 'v2-{0:00}.jpg' -f $index
     $key = "$collection/$name"
     $image = [Drawing.Image]::FromFile($file.FullName)
     try {
       $manifest[$key] = @{width=$image.Width; height=$image.Height}
       Write-Photo $image (Join-Path $root "public/illustrations/photo_succ/$key") 2000 90
-      foreach ($size in @(480,900,1400)) { Write-Photo $image (Join-Path $root "public/illustrations/photo_succ_optimized/$size/$key") $size 82 }
-      Write-Photo $image (Join-Path $root "public/illustrations/photo_succ_blur/$key") 48 45
+      foreach ($size in @(480,900,1400)) { Write-Photo $image (Join-Path $root "public/illustrations/photo_succ_optimized/$size/$key") $size 76 }
+      Write-Photo $image (Join-Path $root "public/illustrations/photo_succ_blur/$key") 32 40
     } finally { $image.Dispose() }
     $oldName = $file.Name -replace '^\d+__','' -replace '^ОБЛОЖКА__',''
     $oldName = [IO.Path]::ChangeExtension($oldName,'.jpg')
@@ -45,5 +47,6 @@ foreach ($file in (Get-ChildItem app -Recurse -File | Where-Object Extension -in
   $content = [IO.File]::ReadAllText($file.FullName)
   $updated = $content
   foreach ($entry in $replacements.GetEnumerator()) { $updated = $updated.Replace($entry.Key,$entry.Value) }
+  $updated = $updated -replace '(/collection-\d+/)v1-', '${1}v2-'
   if ($updated -ne $content) { [IO.File]::WriteAllText($file.FullName,$updated,$utf8) }
 }

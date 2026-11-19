@@ -37,7 +37,7 @@ useHead({
     { property: "og:url", content: siteData.siteUrl },
     {
       property: "og:image",
-      content: `${siteData.siteUrl}/illustrations/photo_succ_optimized/1400/collection-01/v1-02.jpg`,
+      content: `${siteData.siteUrl}/illustrations/photo_succ_optimized/1400/collection-01/v2-02.jpg`,
     },
     { property: "og:site_name", content: siteData.brandName },
     { property: "og:locale", content: "ru_RU" },
@@ -91,7 +91,7 @@ useHead({
           closes: "18:00",
         },
         areaServed: siteData.city,
-        image: `${siteData.siteUrl}/illustrations/photo_succ_optimized/1400/collection-01/v1-02.jpg`,
+        image: `${siteData.siteUrl}/illustrations/photo_succ_optimized/1400/collection-01/v2-02.jpg`,
       }),
     },
   ],

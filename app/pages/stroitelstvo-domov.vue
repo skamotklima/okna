@@ -14,7 +14,7 @@
             </p>
           </div>
           <BlurImage
-            src="/illustrations/photo_succ/collection-06/v1-06.jpg"
+            src="/illustrations/photo_succ/collection-06/v2-06.jpg"
             alt="Строительные работы"
             class="page-hero-image photo-cover"
             sizes="(max-width: 1080px) calc(100vw - 1rem), 520px"

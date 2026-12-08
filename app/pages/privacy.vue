@@ -23,13 +23,14 @@
             <img
               v-for="(photo, index) in showcasePhotos"
               :key="photo.src"
-              :src="`/illustrations/photo_succ_optimized/900/${photo.src}`"
+              :src="`/illustrations/photo_succ_optimized/1400/${photo.src}`"
               :alt="photo.alt"
-              :style="{ animationDelay: `${index * 5}s` }"
+              :class="{ 'is-active': index === activePhoto, 'is-previous': index === previousPhoto }"
+              :ref="(element) => { if (element) photoElements[index] = element as HTMLImageElement; }"
               :fetchpriority="index === 0 ? 'high' : 'low'"
               decoding="async"
-              width="900"
-              height="675"
+              width="1400"
+              height="1050"
             />
           </div>
         </div>
@@ -55,6 +56,25 @@
 
 <script setup lang="ts">
 import { privacyPolicySections, siteData } from "@/data";
+
+const activePhoto = ref(0);
+const previousPhoto = ref(-1);
+const photoElements: HTMLImageElement[] = [];
+let photoTimer: ReturnType<typeof setTimeout> | undefined;
+let disposed = false;
+async function advancePhoto() {
+  const next = (activePhoto.value + 1) % showcasePhotos.length;
+  try {
+    await photoElements[next]?.decode();
+    if (!disposed && photoElements[next]?.naturalWidth) {
+      previousPhoto.value = activePhoto.value;
+      activePhoto.value = next;
+    }
+  } catch { /* Keep the current image visible if the next one cannot load. */ }
+  if (!disposed) photoTimer = setTimeout(advancePhoto, 6500);
+}
+onMounted(() => { photoTimer = setTimeout(advancePhoto, 6500); });
+onBeforeUnmount(() => { disposed = true; clearTimeout(photoTimer); });
 
 const showcasePhotos = [
   { src: "collection-03/v2-05.jpg", alt: "Готовый интерьер кафе с деревянной мебелью" },
@@ -99,15 +119,19 @@ useHead({
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  animation: showcase-frame 25s linear infinite;
+  z-index: 0;
+  transition: opacity 1.8s ease-in-out;
 }
-.privacy-showcase img:first-child { opacity: 1; }
-@keyframes showcase-frame {
-  0%, 16% { opacity: 1; }
-  20%, 96% { opacity: 0; }
-  100% { opacity: 1; }
+.privacy-showcase img.is-previous {
+  opacity: 1;
+  z-index: 1;
+  transition: none;
+}
+.privacy-showcase img.is-active {
+  opacity: 1;
+  z-index: 2;
 }
 @media (prefers-reduced-motion: reduce) {
-  .privacy-showcase img { animation: none; }
+  .privacy-showcase img { transition: none; }
 }
 </style>

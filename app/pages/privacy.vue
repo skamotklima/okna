@@ -19,15 +19,19 @@
               <a :href="`mailto:${siteData.email}`">{{ siteData.email }}</a>.
             </p>
           </div>
-          <BlurImage
-            src="/illustrations/photo_succ/collection-03/v2-05.jpg"
-            alt="Политика конфиденциальности"
-            class="page-hero-image photo-cover"
-            sizes="(max-width: 1080px) calc(100vw - 1rem), 520px"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-          />
+          <div class="privacy-showcase" aria-label="Фотографии готовых работ РемДом22">
+            <img
+              v-for="(photo, index) in showcasePhotos"
+              :key="photo.src"
+              :src="`/illustrations/photo_succ_optimized/900/${photo.src}`"
+              :alt="photo.alt"
+              :style="{ animationDelay: `${index * 5}s` }"
+              :fetchpriority="index === 0 ? 'high' : 'low'"
+              decoding="async"
+              width="900"
+              height="675"
+            />
+          </div>
         </div>
       </section>
 
@@ -52,6 +56,14 @@
 <script setup lang="ts">
 import { privacyPolicySections, siteData } from "@/data";
 
+const showcasePhotos = [
+  { src: "collection-03/v2-05.jpg", alt: "Готовый интерьер кафе с деревянной мебелью" },
+  { src: "collection-04/v2-02.jpg", alt: "Спальня с черным встроенным шкафом" },
+  { src: "collection-05/v2-02.jpg", alt: "Кухня с островом после ремонта" },
+  { src: "collection-06/v2-06.jpg", alt: "Ванная комната с отделкой под камень" },
+  { src: "collection-06/v2-01.jpg", alt: "Светлая деревянная лестница" },
+];
+
 const pageTitle = "Политика конфиденциальности | remdom22.ru";
 const pageDescription =
   "Информация об обработке персональных данных пользователей сайта remdom22.ru.";
@@ -69,3 +81,33 @@ useHead({
   link: [{ rel: "canonical", href: `${siteData.siteUrl}/privacy` }],
 });
 </script>
+
+<style scoped>
+.privacy-showcase {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+}
+.privacy-showcase img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: showcase-frame 25s linear infinite;
+}
+.privacy-showcase img:first-child { opacity: 1; }
+@keyframes showcase-frame {
+  0%, 16% { opacity: 1; }
+  20%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .privacy-showcase img { animation: none; }
+}
+</style>

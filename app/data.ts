@@ -39,8 +39,8 @@ export const siteData = {
   dzen: "https://dzen.ru/remdom22",
   email: "remdom.22@yandex.com",
   workHours: "Пн–пт: 10:00–17:00 · сб–вс: выходные",
-  address: "г. Барнаул, ул. Победная, 112, офис Н-2/3",
-  mapSearchText: "г. Барнаул, ул. Победная, 112, офис Н-2/3",
+  address: "г. Барнаул, проспект Космонавтов, 34Г, 4-й этаж",
+  mapSearchText: "г. Барнаул, проспект Космонавтов, 34Г",
   mapCoordinates: {
     lat: "53.340554",
     lon: "83.751111",

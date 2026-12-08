@@ -213,7 +213,7 @@
               <div class="gis-reviews">
                 <strong>РемДом22</strong>
                 <p>Ремонт помещений и дизайн интерьеров</p>
-                <p>Барнаул, Победная улица, 112</p>
+                <p>{{ siteData.address }}</p>
               </div>
               <div class="yandex-reviews-actions">
                 <a class="btn btn-primary" href="https://2gis.ru/barnaul/firm/70000001116199203/tab/reviews"

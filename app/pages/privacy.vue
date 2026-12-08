@@ -12,6 +12,12 @@
               Настоящая политика описывает, как мы обрабатываем данные,
               оставленные пользователями на сайте
             </p>
+            <p>
+              Оператор персональных данных — {{ siteData.requisites.fullName }},
+              ИНН {{ siteData.requisites.inn }}, ОГРНИП {{ siteData.requisites.ogrnip }}.
+              По вопросам обработки данных:
+              <a :href="`mailto:${siteData.email}`">{{ siteData.email }}</a>.
+            </p>
           </div>
           <BlurImage
             src="/illustrations/photo_succ/collection-03/v2-05.jpg"

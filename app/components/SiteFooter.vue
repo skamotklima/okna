@@ -11,8 +11,8 @@
     <div class="compact-footer-bottom">
       <div>
         <p>{{ siteData.requisites.shortName }}</p>
-        <p>{{ siteData.requisites.legalAddress }}</p>
-        <p>ИНН {{ siteData.requisites.inn }} · ОГРН {{ siteData.requisites.ogrn }}</p>
+        <p>{{ siteData.address }}</p>
+        <p>ИНН {{ siteData.requisites.inn }} · ОГРНИП {{ siteData.requisites.ogrnip }}</p>
       </div>
       <p>© {{ currentYear }} {{ siteData.brandName }}</p>
     </div>

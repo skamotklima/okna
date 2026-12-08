@@ -9,8 +9,8 @@
             <p class="eyebrow">Документы</p>
             <h1>Наши реквизиты и документы</h1>
             <p class="page-lead">
-              Мы — официально зарегистрированная компания. Все документы можно
-              проверить через открытые реестры налоговой службы
+              Работы выполняет индивидуальный предприниматель. Регистрационные
+              сведения можно проверить в ЕГРИП на сайте налоговой службы
             </p>
           </div>
         </div>
@@ -19,7 +19,7 @@
       <section class="section-offset legal-section">
         <div class="container legal-grid">
           <article class="details-box requisites-card">
-            <h2>Реквизиты компании</h2>
+            <h2>Реквизиты исполнителя</h2>
             <dl class="requisites-list">
               <div>
                 <dt>Полное наименование</dt>
@@ -34,20 +34,20 @@
                 <dd>{{ requisites.inn }}</dd>
               </div>
               <div>
-                <dt>КПП</dt>
-                <dd>{{ requisites.kpp }}</dd>
+                <dt>ОГРНИП</dt>
+                <dd>{{ requisites.ogrnip }}</dd>
               </div>
               <div>
-                <dt>ОГРН</dt>
-                <dd>{{ requisites.ogrn }}</dd>
-              </div>
-              <div>
-                <dt>Дата образования</dt>
+                <dt>Дата регистрации ИП</dt>
                 <dd>{{ requisites.registrationDate }}</dd>
               </div>
               <div class="requisites-list-wide">
-                <dt>Юридический адрес</dt>
-                <dd>{{ requisites.legalAddress }}</dd>
+                <dt>Регистрирующий орган</dt>
+                <dd>{{ requisites.registrationAuthority }}</dd>
+              </div>
+              <div class="requisites-list-wide">
+                <dt>Адрес офиса</dt>
+                <dd>{{ siteData.address }}</dd>
               </div>
             </dl>
           </article>
@@ -77,7 +77,7 @@ import { siteData } from "@/data";
 const requisites = siteData.requisites;
 const pageTitle = "Реквизиты и документы | remdom22.ru";
 const pageDescription =
-  "Реквизиты ООО СК «ПРЕМИУМ-СТРОЙ»: ИНН, КПП, ОГРН, дата регистрации и юридический адрес компании.";
+  `Реквизиты ${requisites.shortName}: ИНН ${requisites.inn}, ОГРНИП ${requisites.ogrnip}, дата регистрации и контакты.`;
 
 useSeoMeta({
   title: pageTitle,

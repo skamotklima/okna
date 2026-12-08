@@ -68,6 +68,8 @@ useHead({
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         name: siteData.brandName,
+        legalName: siteData.requisites.fullName,
+        taxID: siteData.requisites.inn,
         description: siteDescription,
         url: siteData.siteUrl,
         telephone: normalizedPhone,

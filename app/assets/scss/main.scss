@@ -627,6 +627,7 @@ main > .section-offset + .section-offset::before {
 }
 
 .service-focus-card {
+  min-width: 0;
   border-radius: 1rem;
   border: 1px solid var(--line);
   background: #fff;
@@ -635,14 +636,16 @@ main > .section-offset + .section-offset::before {
 }
 
 .service-focus-card h2 {
-  margin: 0.54rem 0 0;
+  margin: 0.85rem 0 0;
   font-family: "Unbounded", "Segoe UI", sans-serif;
   font-size: clamp(1.35rem, 2vw, 1.9rem);
-  line-height: 1.15;
+  line-height: 1.4;
+  overflow-wrap: break-word;
 }
 
 .service-focus-card p {
-  margin: 0.76rem 0 0;
+  margin: 1rem 0 0;
+  line-height: 1.65;
   color: var(--muted);
 }
 

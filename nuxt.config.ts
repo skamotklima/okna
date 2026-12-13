@@ -10,6 +10,8 @@ export default defineNuxtConfig({
   css: ["@/assets/scss/main.scss"],
 
   runtimeConfig: {
+    smartCaptchaServerKey: "",
+    smartCaptchaClientKey: "",
     databaseUrl: process.env.DATABASE_URL,
     // SMTP secrets must be supplied at runtime (NUXT_SMTP_*), not captured
     // into the build output. The contact handler also accepts legacy SMTP_*.

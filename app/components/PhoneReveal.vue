@@ -20,10 +20,10 @@ function reveal() {
 </script>
 
 <style scoped>
-.phone-reveal { font: inherit; cursor: pointer; }
+.phone-reveal { font-family: inherit; cursor: pointer; }
 .phone-reveal.phone-link { color: #242424; }
 button.phone-reveal { border: 0; display: inline-flex; align-items: center; justify-content: center; }
 .phone-reveal-mask { mask-image: linear-gradient(to right, #000 25%, rgba(0,0,0,.8) 44%, rgba(0,0,0,.25) 76%, transparent 98%); -webkit-mask-image: linear-gradient(to right, #000 25%, rgba(0,0,0,.8) 44%, rgba(0,0,0,.25) 76%, transparent 98%); white-space: nowrap; }
-button.phone-reveal:not(.phone-link) { background: transparent; padding: 0; color: inherit; }
+button.phone-reveal:not(.phone-link) { background: transparent; padding: 0; color: inherit; font-size: inherit; font-weight: inherit; }
 button.phone-reveal:focus-visible { outline: 2px solid #ffc96a; outline-offset: 4px; }
 </style>

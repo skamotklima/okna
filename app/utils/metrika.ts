@@ -1,5 +1,6 @@
 export type MetrikaGoal =
   | "call"
+  | "phone_reveal"
   | "invite"
   | "whatsapp_click"
   | "telegram_click"

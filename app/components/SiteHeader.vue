@@ -60,14 +60,7 @@
           >
             Заказать звонок
           </NuxtLink>
-          <a
-            :href="phoneHref"
-            class="phone-link"
-            aria-label="Позвонить в Ремонт Квартир"
-            @click="closeMenu"
-          >
-            {{ siteData.phoneDisplay }}
-          </a>
+          <PhoneReveal class="phone-link" />
         </div>
       </nav>
 
@@ -79,14 +72,7 @@
         >
           Заказать звонок
         </NuxtLink>
-        <a
-          :href="phoneHref"
-          class="phone-link"
-          aria-label="Позвонить в Ремонт Квартир"
-          @click="closeMenu"
-        >
-          {{ siteData.phoneDisplay }}
-        </a>
+        <PhoneReveal class="phone-link" />
       </div>
     </div>
   </header>

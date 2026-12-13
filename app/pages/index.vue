@@ -347,7 +347,7 @@
                   </div>
                 </div>
                 <div class="contact-direct">
-                  <a :href="phoneHref">{{ siteData.phoneDisplay }}</a>
+                  <PhoneReveal />
                   <a :href="`mailto:${siteData.email}`">{{ siteData.email }}</a>
                 </div>
               </div>

@@ -3,8 +3,7 @@
     {{ siteData.phoneDisplay }}
   </a>
   <button v-else type="button" class="phone-reveal" aria-label="Показать номер телефона" @click="reveal">
-    <span aria-hidden="true">+7 (913) 220-••-••</span>
-    <span class="phone-reveal-hint">Показать номер</span>
+    <span class="phone-reveal-mask" aria-hidden="true">{{ siteData.phoneDisplay }}</span>
   </button>
 </template>
 
@@ -21,8 +20,10 @@ function reveal() {
 </script>
 
 <style scoped>
-.phone-reveal { font: inherit; color: inherit; cursor: pointer; }
-button.phone-reveal { border: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
-.phone-reveal-hint { display: block; font-size: 0.65em; line-height: 1.2; font-weight: 500; }
+.phone-reveal { font: inherit; cursor: pointer; }
+.phone-reveal.phone-link { color: #242424; }
+button.phone-reveal { border: 0; display: inline-flex; align-items: center; justify-content: center; }
+.phone-reveal-mask { mask-image: linear-gradient(to right, #000 25%, rgba(0,0,0,.8) 44%, rgba(0,0,0,.25) 76%, transparent 98%); -webkit-mask-image: linear-gradient(to right, #000 25%, rgba(0,0,0,.8) 44%, rgba(0,0,0,.25) 76%, transparent 98%); white-space: nowrap; }
+button.phone-reveal:not(.phone-link) { background: transparent; padding: 0; color: inherit; }
 button.phone-reveal:focus-visible { outline: 2px solid #ffc96a; outline-offset: 4px; }
 </style>
